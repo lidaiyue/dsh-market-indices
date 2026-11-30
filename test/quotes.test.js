@@ -79,7 +79,7 @@ test("keeps source error details on the status response when upstreams fail", as
     writeHead: (status) => { result.status = status; },
     end: (body) => { result.body = JSON.parse(body); },
   };
-  await handlers["/plugins/dsh-market-indices/status"]({ method: "GET", headers: { host: "127.0.0.1:3080" }, url: "/?secids=145.10" }, res);
+  await handlers["/plugins/dsh-market-indices/status"]({ method: "GET", headers: { host: "127.0.0.1:3080", origin: "http://127.0.0.1:3080" }, url: "/?secids=145.10" }, res);
   assert.equal(result.status, 502);
   assert.equal(result.body.error, "行情源被拦截");
   assert.equal(result.body.sourceError.kind, "blocked");
@@ -106,7 +106,7 @@ test("ships the default instruments and a resolve endpoint", () => {
     assert.ok(source.includes(secid), `missing instrument ${secid}`);
     assert.ok(DEFAULT_INSTRUMENTS.some((item) => item.secid === secid));
   }
-  assert.match(source, /isLoopbackRequest\(req\)/);
+  assert.match(source, /isRequestTrusted\(req, ctx\)/);
   assert.match(source, /\/plugins\/dsh-market-indices\/resolve/);
 });
 
@@ -156,7 +156,8 @@ test("mounts GET-only handlers and rejects untrusted origins", async () => {
   assert.equal((await request("/plugins/dsh-market-indices/status", "POST", local)).status, 405);
   assert.equal((await request("/plugins/dsh-market-indices/status", "GET", { host: "example.com", origin: "https://example.com" })).status, 403);
   assert.equal((await request("/plugins/dsh-market-indices/resolve", "GET", { host: "example.com", origin: "https://example.com" }, "/?q=513050")).status, 403);
-  assert.equal((await request("/plugins/dsh-market-indices/status", "GET", local, "/?secids=bad")).status, 400);
+  assert.equal((await request("/plugins/dsh-market-indices/status", "GET", local, "/?secids=bad")).status, 403);
+  assert.equal((await request("/plugins/dsh-market-indices/status", "GET", { ...local, origin: "http://127.0.0.1:3080" }, "/?secids=bad")).status, 400);
 });
 
 function mountHandlers() {
@@ -170,7 +171,7 @@ function mountHandlers() {
   return handlers;
 }
 
-async function callStatus(handlers, url, headers = { host: "127.0.0.1:3080" }) {
+async function callStatus(handlers, url, headers = { host: "127.0.0.1:3080", origin: "http://127.0.0.1:3080" }) {
   const result = {};
   const res = {
     writeHead: (status) => { result.status = status; },
