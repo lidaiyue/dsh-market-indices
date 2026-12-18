@@ -10,10 +10,14 @@
 ## 安装
 
 ```sh
-dsh plugin --profile web add github:lidaiyue/dsh-market-indices
+# 从 npm 安装
+dsh plugin --profile web add @lidaiyue/dsh-market-indices
+
+# 更新到最新版本
+dsh plugin --profile web add @lidaiyue/dsh-market-indices@latest
 ```
 
-也可以指向本地源码目录：`dsh plugin --profile web add /absolute/path/to/dsh-market-indices`。装完重启 DSH Web。
+装完重启 DSH Web。
 
 接口（仅允许 loopback Host/Origin）：
 
