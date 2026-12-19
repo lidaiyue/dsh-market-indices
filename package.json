@@ -1,6 +1,6 @@
 {
   "name": "@lidaiyue/dsh-market-indices",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Show a compact, auto-rotating quote chip in the DSH conversation header for the Shanghai, ChiNext, Hang Seng, Nasdaq, and S&P 500 indices.",
   "type": "module",
   "engines": {
