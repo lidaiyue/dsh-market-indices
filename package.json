@@ -1,6 +1,6 @@
 {
   "name": "@lidaiyue/dsh-market-indices",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Show a compact, auto-rotating quote chip in the DSH conversation header for the Shanghai, ChiNext, Hang Seng, Nasdaq, and S&P 500 indices.",
   "type": "module",
   "engines": {
@@ -15,10 +15,16 @@
   "files": [
     "lib/index.js",
     "lib/client.js",
+    "lib/request-trust.js",
+    "docs",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
