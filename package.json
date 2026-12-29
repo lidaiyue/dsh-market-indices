@@ -4,13 +4,15 @@
   "description": "Show a compact, auto-rotating quote chip in the DSH conversation header for the Shanghai, ChiNext, Hang Seng, Nasdaq, and S&P 500 indices.",
   "type": "module",
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.19.0",
+    "dsh": "^0.1.5-rc.2 || ^0.2.0-rc.1 || ^0.3.0-rc.1 || ^0.4.0-rc.1"
   },
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*": "./locale/*"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs"
@@ -22,13 +24,16 @@
     "docs",
     "cordis.patch.yml",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "icon.svg",
+    "locale"
   ],
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
   "dsh": {
+    "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
@@ -62,5 +67,6 @@
     "index",
     "shanghai",
     "chinext"
-  ]
+  ],
+  "icon": "./icon.svg"
 }
